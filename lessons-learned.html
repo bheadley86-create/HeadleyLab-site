@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Google Analytics -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-4KG2R39GV9"
+  ></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-4KG2R39GV9");
+  </script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Headley Lab | Lessons Learned</title>
+
+  <meta
+    name="description"
+    content="Troubleshooting lessons, failures, technical takeaways, and next steps from Headley Lab projects."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Lessons Learned</p>
+
+      <h1>What I Learned</h1>
+
+      <p class="intro">
+        Troubleshooting results, failed attempts, technical takeaways, and
+        next steps from building and maintaining Headley Lab.
+      </p>
+
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="lessons-learned.html">Lessons Learned</a>
+        <a href="index.html#certificates">Certificates</a>
+        <a href="index.html#about">About</a>
+        <a href="completed-labs.html">Completed Labs</a>
+        <a href="Pictures.html">Pictures</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <h2>How I Approach Troubleshooting</h2>
+
+      <p>
+        One of the biggest lessons from the lab has been to avoid changing
+        multiple things at once. I try to isolate the problem, test one layer
+        at a time, make a controlled change, and verify the result before
+        moving on.
+      </p>
+
+      <p class="workflow">
+        <strong>
+          Plan → Build → Test → Troubleshoot → Verify → Document
+        </strong>
+      </p>
+
+      <p>
+        Commands, logs, packet captures, service status, firewall rules,
+        and repeat testing provide better evidence than assuming a
+        configuration change worked.
+      </p>
+    </section>
+
+    <section>
+      <h2>Networking & DNS Lessons</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>DNS Can Fail While Connectivity Still Works</h3>
+
+          <p>
+            I learned that successful ping tests do not prove DNS is
+            functioning. A client can have valid addressing and network
+            connectivity while name resolution, authentication, or
+            application access is still broken.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Troubleshoot in Layers</h3>
+
+          <p>
+            A consistent troubleshooting order makes network problems easier
+            to isolate:
+          </p>
+
+          <p>
+            Addressing → Local connectivity → Gateway or route → DNS →
+            Port → Service → Firewall → Application
+          </p>
+        </article>
+
+<section class="project-section">
+  <h2>BatPi Backup Troubleshooting – USB HDD Power Issue</h2>
+
+  <h3>Problem</h3>
+  <p>
+    An external USB hard drive connected to BatPi was intended to serve as a local
+    backup destination. The drive intermittently failed to initialize and occasionally
+    caused Raspberry Pi boot and stability problems.
+  </p>
+
+  <h3>Symptoms</h3>
+  <ul>
+    <li>HDD failed to mount consistently</li>
+    <li>Clicking and repeated spin-up attempts</li>
+    <li>BatPi occasionally failed to boot with the HDD connected</li>
+    <li>Drive sometimes required power cycling before becoming available</li>
+    <li>Backup storage could not be considered reliable</li>
+  </ul>
+
+  <h3>Troubleshooting</h3>
+  <p>
+    I checked USB devices, storage devices, mounted filesystems, and kernel messages:
+  </p>
+
+  <pre><code>lsusb
+lsblk
+sudo fdisk -l
+df -h
+dmesg | tail -50</code></pre>
+
+  <p>
+    BatPi operated normally when the HDD was disconnected. Reconnecting the drive
+    reproduced the issue, isolating the problem to the external HDD and its power
+    requirements.
+  </p>
+
+  <h3>Root Cause</h3>
+  <p>
+    The mechanical hard drive required more power during spin-up than the Raspberry
+    Pi USB connection could reliably provide. This caused intermittent initialization
+    and unreliable backup operation.
+  </p>
+
+  <h3>Resolution</h3>
+  <p>
+    I moved the HDD backup workload to a Windows system with more reliable power and
+    storage connectivity.
+  </p>
+
+  <p>BatPi continues to provide:</p>
+  <ul>
+    <li>Pi-hole DNS</li>
+    <li>SMB file sharing</li>
+    <li>CUPS printing</li>
+    <li>Network monitoring and packet capture</li>
+    <li>Remote-access testing</li>
+  </ul>
+
+  <h3>Windows Verification</h3>
+  <p>I verified the storage device in PowerShell using:</p>
+
+  <pre><code>Get-Disk
+Get-Volume
+Get-PhysicalDisk</code></pre>
+
+  <p>
+    Backup files were then checked to confirm that data was successfully written
+    and accessible.
+  </p>
+
+  <h3>Lesson Learned</h3>
+  <p>
+    This issue reinforced the importance of isolating hardware problems before
+    changing software configuration. A system may support USB storage while still
+    being unable to reliably power a mechanical hard drive. Moving backups to Windows
+    provided a more dependable solution while allowing BatPi to focus on network
+    services.
+  </p>
+</section>
+
+        <article class="project-card">
+          <h3>VLAN Isolation Requires Intentional Exceptions</h3>
+
+          <p>
+            VLAN segmentation is most useful when communication between
+            networks is controlled deliberately.
+          </p>
+
+          <p>
+            I configured an IoT VLAN with restricted access to the primary
+            LAN while allowing required DNS traffic to the Pi-hole server
+            over TCP and UDP port 53.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>IPv6 Lessons</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>IPv6 Connectivity Does Not Prove a Service Is Reachable</h3>
+
+          <p>
+            During Pi-hole testing, a Windows client could successfully ping
+            the server over IPv6 while DNS queries still timed out.
+          </p>
+
+          <p>
+            ICMPv6 connectivity proved addressing and Neighbor Discovery were
+            working, but it did not prove TCP or UDP port 53 was permitted.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>IPv6 Requires More Than Address Assignment</h3>
+
+          <p>
+            Working with IPv6 required understanding prefix delegation,
+            Router Advertisements, SLAAC, RDNSS, ICMPv6, Neighbor Discovery,
+            and host firewall rules.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Packet Capture Helps Identify the Failure Point</h3>
+
+          <p>
+            I used tcpdump to confirm that IPv6 DNS requests were reaching
+            the Linux server.
+          </p>
+
+          <p>
+            Because the requests arrived but no DNS response returned, I
+            narrowed the problem to the server rather than the router or
+            switching path.
+          </p>
+
+          <p>
+            Port testing then confirmed that TCP 53 was blocked. Missing
+            IPv6 UFW rules were added, and DNS began working.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Windows, Active Directory & Virtualization Lessons</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Active Directory Depends on DNS</h3>
+
+          <p>
+            I learned that Active Directory authentication, Group Policy,
+            and access to domain resources can fail even when a client has
+            basic IP connectivity.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Checkpoints Make Testing Safer</h3>
+
+          <p>
+            Hyper-V checkpoints provided a safe way to test configuration
+            changes, troubleshooting exercises, and recovery procedures
+            without rebuilding a virtual machine every time something went
+            wrong.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Local and Domain Context Matters</h3>
+
+          <p>
+            I practiced the difference between local and domain accounts and
+            learned to verify which security context a user is operating
+            under before troubleshooting permissions or access.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Linux & Server Administration Lessons</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Check Service State Before Restarting</h3>
+
+          <p>
+            Commands such as systemctl status, logs, network listeners, and
+            firewall rules provide useful evidence before restarting a
+            service.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Display Commands and Configuration Commands Are Different</h3>
+
+          <p>
+            I learned to distinguish commands that show interface state from
+            commands that actually change it.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Remote Access Should Be Verified Step by Step</h3>
+
+          <p>
+            When SSH, RDP, or PowerShell Remoting does not work, I verify
+            reachability, listening ports, firewall rules, service status,
+            and user authorization before assuming the remote-access tool
+            itself is broken.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Security & Recovery Lessons</h2>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h3>Least Privilege Reduces Risk</h3>
+
+          <p>
+            Administrative access should be used only when necessary.
+          </p>
+
+          <p>
+            I practiced removing unnecessary elevated access and verifying
+            security settings rather than leaving accounts with more
+            privileges than required.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>Security Includes Knowing When Not to Trust a System</h3>
+
+          <p>
+            Malware removal does not always restore confidence in a system.
+            Depending on the severity of a compromise, a reset, reimage, or
+            clean installation may be safer.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <h3>System Restore Is Not a Complete Backup</h3>
+
+          <p>
+            Restore points can help recover certain system changes, but they
+            do not replace proper backups, restore testing, and recovery
+            planning.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Failures That Still Taught Me Something</h2>
+
+      <p>
+        Not every lab ended with a clean fix. I keep unresolved problems in
+        my documentation because the troubleshooting process is still useful.
+      </p>
+
+      <div class="project-grid">
+        
+           <article class="project-card">
+  <h3>Windows Sandbox</h3>
+
+  <p>
+    Investigated Windows Sandbox failures involving errors 0x80070003
+    and 0x80070002 by reviewing Windows features, virtualization
+    services, system files, container components, and graphics-related
+    configuration.
+  </p>
+
+  <p>
+    Troubleshooting isolated the problem to the system's physical GPU
+    configuration rather than Windows Sandbox itself.
+  </p>
+
+  <p>
+    After correcting the GPU-related setting, Windows Sandbox launched
+    successfully and operated normally, confirming the graphics
+    configuration as the root cause.
+  </p>
+
+  <p>
+    The issue reinforced the value of isolating hardware and software
+    dependencies, changing one setting at a time, and verifying the result
+    before continuing with additional troubleshooting.
+  </p>
+</article>
+
+        <article class="project-card">
+          <h3>Licensing and Activation</h3>
+
+          <p>
+            Investigated Windows activation and virtual-machine licensing
+            issues and learned to separate licensing problems from
+            networking, operating-system, or application failures.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Main Lessons Learned</h2>
+
+      <ol>
+        <li>
+          <strong>DNS is foundational.</strong>
+          Working IP connectivity does not guarantee name-based services
+          will function.
+        </li>
+
+        <li>
+          <strong>Troubleshoot one layer at a time.</strong>
+          Addressing, routing, DNS, ports, firewalls, services, permissions,
+          and applications should be tested separately.
+        </li>
+
+        <li>
+          <strong>IPv6 must be tested independently.</strong>
+          IPv4 working correctly does not prove IPv6 services are configured
+          correctly.
+        </li>
+
+        <li>
+          <strong>Packet captures provide evidence.</strong>
+          They can show whether traffic reaches a destination and whether the
+          destination responds.
+        </li>
+
+        <li>
+          <strong>Verification matters more than configuration changes.</strong>
+          Logs, commands, service status, and repeat testing should prove the
+          final state.
+        </li>
+
+        <li>
+          <strong>Recovery should be planned before changes are made.</strong>
+          Checkpoints and backups make experimentation safer.
+        </li>
+
+        <li>
+          <strong>Least privilege reduces unnecessary risk.</strong>
+          Administrative access should be limited to when it is required.
+        </li>
+
+        <li>
+          <strong>Failed troubleshooting still produces useful experience.</strong>
+          Symptoms, attempted fixes, errors, and final results are worth
+          documenting.
+        </li>
+
+        <li>
+          <strong>Documentation makes technical work explainable.</strong>
+          Commands, screenshots, diagrams, packet captures, and notes make
+          it easier to reproduce and discuss the work later.
+        </li>
+      </ol>
+    </section>
+
+
+
+    <section>
+      <h2>Current Status</h2>
+
+      <p>
+        Current lab work includes virtualization, Windows and Linux
+        administration, Active Directory and DNS, Raspberry Pi server
+        administration, managed switching, VLAN segmentation, Pi-hole DNS
+        filtering, IPv4 and IPv6 networking, wireless infrastructure,
+        scripting, security exercises, backup and recovery, and network
+        troubleshooting.
+      </p>
+    </section>
+
+    <section>
+      <h2>Continue Exploring</h2>
+
+      <p>
+        Detailed technical project work is documented on the Projects page.
+      </p>
+
+      <a class="button" href="projects.html">
+        View Projects
+      </a>
+
+      <a class="button" href="Pictures.html">
+        View Project Pictures
+      </a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        Headley Lab — Hands-on IT and cybersecurity learning.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token":"bc6c568b20b046939691383c7d23c6a4"}'
+  ></script>
+  
+</body>
+</html>

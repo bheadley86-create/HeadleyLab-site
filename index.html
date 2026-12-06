@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-4KG2R39GV9"
+  ></script>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-4KG2R39GV9");
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Headley Lab | IT Homelab Portfolio</title>
+
+  <meta
+    name="description"
+    content="Headley Lab documents hands-on projects in networking, systems administration, virtualization, troubleshooting, and cybersecurity."
+  >
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+
+      <p class="eyebrow">IT Homelab Portfolio</p>
+
+      <h1>Headley Lab</h1>
+
+      <p class="intro">
+        Hands-on projects in networking, systems administration,
+        virtualization, troubleshooting, and cybersecurity.
+      </p>
+
+      <nav aria-label="Main navigation">
+        <a href="projects.html">Projects</a>
+        <a href="lessons-learned.html">Lessons Learned</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#about">About</a>
+        <a href="completed-labs.html">Completed Labs</a>
+        <a href="Pictures.html">Pictures</a>
+        <a href="#contact">Contact</a>
+        <a
+          href="resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Resume
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h2>About</h2>
+
+<p>
+  Headley Lab documents my hands-on experience with IT support,
+  systems administration, networking, cloud services, virtualization,
+  troubleshooting, and cybersecurity.
+</p>
+
+
+<!-- BUSINESS-STYLE LAB ENVIRONMENT -->
+<section id="business-lab">
+
+  <h2>Small-Business IT Lab Environment</h2>
+
+  <p>
+    I built Headley Lab to function as a small-business-style IT environment
+    where systems and services work together instead of being practiced only
+    as isolated labs.
+  </p>
+
+  <p>
+    The environment includes Windows Server and Active Directory, Windows and
+    Linux clients, Microsoft 365 Business, Exchange Online, DNS, DHCP, VLAN
+    segmentation, Hyper-V virtualization, SQL Server, file sharing, printing,
+    backups, remote access, and endpoint security.
+  </p>
+
+  <p>
+    I use the environment to practice user and group management, permissions,
+    domain joins, network troubleshooting, shared resources, email
+    administration, server deployment, backup verification, firewall
+    configuration, and service troubleshooting.
+  </p>
+
+  <p>
+    <strong>Goal:</strong>
+    Build practical experience administering and supporting an environment
+    similar to what an entry-level IT associate, junior systems administrator,
+    or network support technician would encounter in a small organization.
+  </p>
+
+<p class="workflow">
+  <strong>
+    Plan → Build → Test → Troubleshoot → Verify → Document
+  </strong>
+</p>
+
+</section>
+
+    <!-- PROJECT HIGHLIGHTS -->
+<section id="projects">
+
+  <h2>Project Highlights</h2>
+
+  <div class="project-grid">
+
+    <!-- NETWORKING & INFRASTRUCTURE -->
+    <article class="project-card">
+      <h3>Networking & Infrastructure</h3>
+
+      <p>
+        Built and administer a centrally managed dual-stack home lab network
+        using a dedicated gateway, multi-gigabit managed switching, Power over
+        Ethernet, wired wireless-access-point backhaul, and VLAN segmentation.
+      </p>
+
+      <ul>
+        <li>Configured managed switches, tagged uplinks, access ports, and VLAN assignments.</li>
+        <li>Created segmented networks for trusted devices, IoT systems, and lab resources.</li>
+        <li>Configured IPv4 and IPv6 addressing, DHCP reservations, and gateway services.</li>
+        <li>Implemented controlled inter-VLAN communication using firewall rules.</li>
+        <li>Deployed and managed Wi-Fi access points with wired Ethernet backhaul.</li>
+        <li>Performed Ethernet, wireless, network-path, and MTU troubleshooting.</li>
+        <li>Verified connectivity and segmentation using ping, packet capture, and network utilities.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        VLANs, 802.1Q, IPv4, IPv6, DHCP, Routing, Switching,
+        Wi-Fi, PoE, Firewall Rules, Network Troubleshooting
+      </p>
+    </article>
+
+
+    <!-- WINDOWS SERVER & ACTIVE DIRECTORY -->
+    <article class="project-card">
+      <h3>Windows Server & Active Directory</h3>
+
+      <p>
+        Built a Windows Server and Windows client environment in Hyper-V
+        for practicing centralized identity management, authentication,
+        permissions, DNS, and domain administration.
+      </p>
+
+      <ul>
+        <li>Installed and configured Active Directory Domain Services.</li>
+        <li>Configured Active Directory-integrated DNS services.</li>
+        <li>Created users, groups, organizational units, and administrative accounts.</li>
+        <li>Joined Windows clients to the Active Directory domain.</li>
+        <li>Worked with domain authentication and user permissions.</li>
+        <li>Configured and tested shared resources and NTFS permissions.</li>
+        <li>Troubleshot domain connectivity, authentication, and name-resolution issues.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        Active Directory, Windows Server, DNS, Windows 11,
+        Identity Management, Permissions, Authentication, Hyper-V
+      </p>
+    </article>
+
+
+    <!-- MICROSOFT 365 ADMINISTRATION -->
+    <article class="project-card">
+      <h3>Microsoft 365 Administration</h3>
+
+      <p>
+        Built a Microsoft 365 business lab using a custom domain to practice
+        cloud identity, email administration, collaboration, and Microsoft
+        cloud management.
+      </p>
+
+      <ul>
+        <li>Connected the Headley Lab custom domain to Microsoft 365.</li>
+        <li>Configured MX, SPF, and Autodiscover DNS records.</li>
+        <li>Created and managed Exchange Online mailboxes and aliases.</li>
+        <li>Configured a shared Help Desk mailbox.</li>
+        <li>Created distribution lists and security groups.</li>
+        <li>Created and configured a SharePoint site.</li>
+        <li>Used Exchange Online message trace to verify email delivery.</li>
+        <li>Practiced Microsoft 365 administration through both the GUI and PowerShell.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        Microsoft 365, Exchange Online, Entra ID, SharePoint,
+        DNS, Email Administration, PowerShell, Cloud Administration
+      </p>
+    </article>
+
+
+    <!-- SQL SERVER -->
+    <article class="project-card">
+      <h3>SQL Server 2025 Deployment & Administration</h3>
+
+      <p>
+        Deployed Microsoft SQL Server 2025 Enterprise Developer in a Hyper-V
+        environment and configured database services, authentication,
+        network connectivity, firewall access, and management tools.
+      </p>
+
+      <ul>
+        <li>Installed SQL Server 2025 Enterprise Developer.</li>
+        <li>Configured the default MSSQLSERVER instance.</li>
+        <li>Enabled Mixed Mode authentication.</li>
+        <li>Enabled SQL Server TCP/IP networking.</li>
+        <li>Verified SQL Server listening on TCP port 1433.</li>
+        <li>Configured Windows Firewall to permit SQL Server traffic.</li>
+        <li>Installed and configured SQL Server Management Studio.</li>
+        <li>Verified Windows and SQL Server authentication.</li>
+        <li>Created and queried a LabTest database.</li>
+        <li>Configured Hyper-V Dynamic Memory for the SQL virtual machine.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        SQL Server, SSMS, TCP/IP, Windows Firewall,
+        Database Administration, Authentication, Hyper-V
+      </p>
+    </article>
+
+
+    <!-- LINUX SERVER -->
+    <article class="project-card">
+      <h3>Linux Server Services & Windows Integration</h3>
+
+      <p>
+        Built and configured Ubuntu Server systems in Hyper-V to provide
+        network services, remote administration, logging, web services,
+        and cross-platform file sharing.
+      </p>
+
+      <ul>
+        <li>Configured Ubuntu Server virtual machines in Hyper-V.</li>
+        <li>Enabled SSH for secure remote administration.</li>
+        <li>Installed and configured Apache web services.</li>
+        <li>Configured rsyslog for Linux system logging.</li>
+        <li>Configured UFW host-based firewall rules.</li>
+        <li>Installed and configured Samba file sharing.</li>
+        <li>Created the LabShare SMB share.</li>
+        <li>Mapped the Linux SMB share from Windows as a network drive.</li>
+        <li>Verified file access between Linux and Windows systems.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        Linux, Ubuntu Server, SSH, Apache, Samba, SMB,
+        UFW, rsyslog, Bash, Hyper-V
+      </p>
+    </article>
+
+
+    <!-- RASPBERRY PI -->
+    <article class="project-card">
+      <h3>Raspberry Pi Network Services</h3>
+
+      <p>
+        Deployed a Raspberry Pi 5 as a Linux-based network services platform
+        supporting DNS filtering, file sharing, printing, remote access,
+        monitoring, and other infrastructure services.
+      </p>
+
+      <ul>
+        <li>Deployed Pi-hole as the network's centralized DNS filtering service.</li>
+        <li>Configured DNS services for IPv4 and IPv6 clients.</li>
+        <li>Configured Samba file sharing and permissions.</li>
+        <li>Deployed CUPS as a network print server.</li>
+        <li>Configured SSH remote administration.</li>
+        <li>Worked with WireGuard and Tailscale for remote connectivity.</li>
+        <li>Used Linux services, logs, permissions, and networking tools for troubleshooting.</li>
+      </ul>
+
+      <p>
+        <strong>Skills:</strong>
+        Raspberry Pi, Linux, Pi-hole, DNS, Samba,
+        CUPS, SSH, VPN, IPv6, Network Services
+      </p>
+    </article>
+
+
+    <!-- BACKUP -->
+    <article class="project-card">
+      <h3>Automated 3-2-1 Backup Strategy</h3>
+
+      <p>
+        Implemented an automated backup system to protect lab documentation,
+        study guides, configuration files, and other important data stored
+        on the Raspberry Pi server.
+      </p>
+
+      <ul>
+        <li>Maintained the primary working copy on the Raspberry Pi 5.</li>
+        <li>Configured a local Windows 11 Pro backup destination using SMB 3.1.1.</li>
+        <li>Configured an offsite Microsoft 365 OneDrive backup using rclone.</li>
+        <li>Created a dedicated Windows account with restricted permissions.</li>
+        <li>Protected stored SMB credentials with Linux file permissions.</li>
+        <li>Created a Bash backup script for both backup destinations.</li>
+        <li>Used versioned directories to preserve replaced files.</li>
+        <li>Configured a systemd service and timer for automatic daily backups.</li>
+        <li>Added logging and exit-status verification.</li>
+        <li>Verified SMB writes, cloud uploads, mounting, and scheduled execution.</li>
+      </ul>
+
+      <p>
+        <strong>Backup Flow:</strong><br>
+        BatPi &rarr; Windows 11 Pro &rarr; Microsoft 365 OneDrive
+      </p>
+
+      <p>
+        <strong>Skills:</strong>
+        Backup Administration, SMB, rclone, OneDrive,
+        Bash, systemd, Linux Permissions, Automation
+      </p>
+    </article>
+
+
+    <!-- SECURITY & TROUBLESHOOTING -->
+    <article class="project-card">
+      <h3>Security, Automation & Troubleshooting</h3>
+
+      <p>
+        Apply security controls and structured troubleshooting across Windows,
+        Linux, networking, and cloud environments while documenting the
+        symptoms, root cause, corrective action, and final verification.
+      </p>
+
+      <ul>
+        <li>Configured Windows Firewall, UFW, and network firewall rules.</li>
+        <li>Practiced least privilege and account permission management.</li>
+        <li>Implemented SSH public-key authentication and multi-factor authentication.</li>
+        <li>Worked with Microsoft Defender and malware-response procedures.</li>
+        <li>Created PowerShell and Bash automation for administrative tasks.</li>
+        <li>Used scheduled tasks and systemd timers for recurring operations.</li>
+        <li>Used ping, dig, nslookup, Test-NetConnection, tcpdump, logs, and packet captures.</li>
+        <li>Isolated an IPv6 DNS issue by verifying connectivity, capturing traffic, testing ports, and correcting firewall rules.</li>
+      </ul>
+
+  <p>
+        <strong>Skills:</strong>
+        Troubleshooting, Windows Firewall, UFW, MFA,
+        SSH, PowerShell, Bash, Packet Capture, Security Controls
+      </p>
+    </article>
+
+  </div>
+
+
+<div class="project-card">
+    <h3>Small Business Website Development</h3>
+
+    <p>
+        Designed and deployed a responsive website for a family-owned contracting
+        business serving Northeast Ohio and Western Pennsylvania.
+    </p>
+
+    <ul>
+        <li>Gathered business requirements for services, branding, service area, and customer contact options.</li>
+        <li>Built the website using HTML, CSS, and JavaScript.</li>
+        <li>Configured GitHub Pages for hosting and deployment.</li>
+        <li>Implemented responsive layouts for desktop and mobile devices.</li>
+        <li>Configured website/domain services and provide ongoing updates and maintenance.</li>
+    </ul>
+
+    <p class="project-skills">
+        <strong>Skills:</strong> HTML, CSS, JavaScript, GitHub, GitHub Pages, DNS, Web Hosting, Requirements Gathering
+    </p>
+
+
+    <a href="https://headleycontractingservices.com/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="project-btn">
+        View Live Website
+    </a>
+</div>
+  <!-- IT SUPPORT & ENDPOINT ADMINISTRATION -->
+<article class="project-card">
+  <h3>IT Support & Endpoint Administration</h3>
+
+  <p>
+    Practiced day-to-day IT support and endpoint administration tasks across
+    Windows, Microsoft 365, networking, printers, shared resources, and user
+    accounts in a small-business-style lab environment.
+  </p>
+
+  <ul>
+    <li>Created and managed Windows and Active Directory user accounts.</li>
+    <li>Worked with group membership, permissions, and shared-resource access.</li>
+    <li>Troubleshot DNS, network connectivity, authentication, and access issues.</li>
+    <li>Configured and troubleshot network printers and print services.</li>
+    <li>Mapped and tested SMB network shares from Windows systems.</li>
+    <li>Installed, configured, and troubleshot Windows and Linux applications.</li>
+    <li>Used Event Viewer, system logs, Task Manager, PowerShell, and command-line tools.</li>
+    <li>Practiced Windows recovery, malware-response, and endpoint-security procedures.</li>
+    <li>Administered Microsoft 365 mailboxes, aliases, shared mailboxes, and groups.</li>
+    <li>Documented troubleshooting steps, root cause, corrective action, and verification.</li>
+  </ul>
+
+  <p>
+    <strong>Skills:</strong>
+    IT Support, Windows 11, Active Directory, Microsoft 365,
+    Permissions, Printers, SMB, DNS, Troubleshooting, PowerShell
+  </p>
+</article>
+
+</div>
+
+<a class="button" href="projects.html">
+  View Detailed Experience
+</a>
+</section>
+
+
+
+    <!-- COMPLETED LABS -->
+    <section id="completed-labs">
+
+      <h2>Completed Hands-On Labs</h2>
+
+      <p>
+        Completed more than 80 CompTIA hands-on labs covering networking,
+        hardware, Windows, Linux, virtualization, cloud technologies,
+        security, troubleshooting, and technical support procedures.
+      </p>
+
+      <a class="button" href="completed-labs.html">
+        View Completed Labs
+      </a>
+
+    </section>
+
+    <!-- PROJECT GALLERY -->
+    <section id="gallery">
+
+      <h2>Project Gallery</h2>
+
+      <p>
+        Photos and screenshots document network infrastructure,
+        configuration work, systems, troubleshooting results, and other
+        hands-on projects.
+      </p>
+
+      <a class="button" href="Pictures.html">
+        View Project Pictures
+      </a>
+
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+
+      <h2>Certificates</h2>
+
+      <div class="cert-grid">
+
+        <!-- A+ BADGE -->
+        <article class="certificate-card">
+
+          <div class="certificate-content">
+
+            <h3>CompTIA A+ Badge</h3>
+
+            <p>Certified July 9, 2026</p>
+
+            <button
+              class="button certificate-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="aplus-badge"
+              data-show-text="Show Badge"
+              data-hide-text="Hide Badge"
+            >
+              Show Badge
+            </button>
+
+            <div
+              class="certificate-details"
+              id="aplus-badge"
+              hidden
+            >
+              <div
+                data-iframe-width="150"
+                data-iframe-height="270"
+                data-share-badge-id="b3e23286-1e10-4654-9e3e-bf1196140783"
+                data-share-badge-host="https://www.credly.com"
+              ></div>
+            </div>
+
+          </div>
+        </article>
+
+<!-- NETWORK+ BADGE -->
+<article class="certificate-card">
+
+    <div class="certificate-content">
+
+        <h3>CompTIA Network+ Badge</h3>
+
+        <p>Certified September 4, 2026</p>
+
+        <button
+            class="button certificate-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="networkplus-badge"
+            data-show-text="Show Badge"
+            data-hide-text="Hide Badge"
+        >
+            Show Badge
+        </button>
+
+        <div
+            class="certificate-details"
+            id="networkplus-badge"
+            hidden
+        >
+            <div
+                data-iframe-width="150"
+                data-iframe-height="270"
+                data-share-badge-id="35a9e029-b0e7-4dd1-bfd9-a9c599a750a7"
+                data-share-badge-host="https://www.credly.com"
+            ></div>
+        </div>
+
+    </div>
+
+</article>
+
+<!-- THIRD NEW BADGE -->
+<article class="certificate-card">
+
+    <div class="certificate-content">
+
+        <h3>CompTIA CIOS Badge</h3>
+
+        <p>Certified September 4, 2026</p>
+
+        <button
+            class="button certificate-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="third-badge"
+            data-show-text="Show Badge"
+            data-hide-text="Hide Badge"
+        >
+            Show Badge
+        </button>
+
+        <div
+            class="certificate-details"
+            id="third-badge"
+            hidden
+        >
+            <div
+                data-iframe-width="150"
+                data-iframe-height="270"
+                data-share-badge-id="f75b4954-c3a4-451d-9794-da8b49ecc10a"
+                data-share-badge-host="https://www.credly.com"
+            ></div>
+        </div>
+
+    </div>
+
+</article>
+
+<!-- CompTIA Network+ -->
+<article class="certificate-card">
+  <div class="certificate-content">
+    <h3>CompTIA Network+ Certificate</h3>
+    <p>Earned September 4, 2026</p>
+
+    <button
+      class="button certificate-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="networkplus-certificate">
+      Show Certificate
+    </button>
+
+    <div
+      class="certificate-details"
+      id="networkplus-certificate"
+      hidden>
+
+      <a
+        class="certificate-image-link"
+        href="Network+ Secure Cert.png"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open CompTIA Network+ certificate">
+
+        <img
+          src="Network+ Secure Cert.png"
+          alt="CompTIA Network+ certificate earned by Robert Headley">
+      </a>
+
+      <a
+        class="button"
+        href="Network+ Secure Cert.png"
+        target="_blank"
+        rel="noopener noreferrer">
+        Open Full Certificate
+      </a>
+
+    </div>
+  </div>
+</article>
+
+        <!-- A+ CERTIFICATE -->
+        <article class="certificate-card">
+
+          <div class="certificate-content">
+
+            <h3>CompTIA A+ Certificate</h3>
+
+            <p>Certification date: July 9, 2026</p>
+
+            <button
+              class="button certificate-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="aplus-certificate"
+              data-show-text="Show Certificate"
+              data-hide-text="Hide Certificate"
+            >
+              Show Certificate
+            </button>
+
+            <div
+              class="certificate-details"
+              id="aplus-certificate"
+              hidden
+            >
+
+              <a
+                class="certificate-image-link"
+                href="CompTIA-A-Plus-Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open CompTIA A+ certificate"
+              >
+                <img
+                  src="CompTIA-A-Plus-Certificate.png"
+                  alt="CompTIA A+ certificate"
+                >
+              </a>
+
+              <a
+                class="button"
+                href="CompTIA-A-Plus-Certificate.png"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Full Certificate
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+<!-- CompTIA Competency in Networking -->
+<article class="certificate-card">
+  <div class="certificate-content">
+    <h3>CompTIA Competency in Networking</h3>
+    <p>Earned September 7, 2026</p>
+
+    <button
+      class="button certificate-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="networking-competency-certificate">
+      Show Certificate
+    </button>
+
+    <div
+      class="certificate-details"
+      id="networking-competency-certificate"
+      hidden>
+
+      <a
+        class="certificate-image-link"
+        href="Competency_in_Networking_Secure.png"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open CompTIA Competency in Networking certificate">
+
+        <img
+          src="Competency_in_Networking_Secure.png"
+          alt="CompTIA Competency in Networking certificate earned by Robert Headley">
+      </a>
+
+      <a
+        class="button"
+        href="Competency_in_Networking_Secure.png"
+        target="_blank"
+        rel="noopener noreferrer">
+        Open Full Certificate
+      </a>
+
+    </div>
+  </div>
+</article>
+
+        <!-- HARDWARE AND NETWORK SUPPORT -->
+        <article class="certificate-card">
+
+          <div class="certificate-content">
+
+            <h3>CompTIA Hardware and Network Support</h3>
+
+            <p>Certificate date: June 5, 2026</p>
+
+            <button
+              class="button certificate-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="hardware-certificate"
+              data-show-text="Show Certificate"
+              data-hide-text="Hide Certificate"
+            >
+              Show Certificate
+            </button>
+
+            <div
+              class="certificate-details"
+              id="hardware-certificate"
+              hidden
+            >
+
+              <a
+                class="certificate-image-link"
+                href="CompTIA-Hardware-Network-Support_copy.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open CompTIA Hardware and Network Support certificate"
+              >
+                <img
+                  src="CompTIA-Hardware-Network-Support_copy.png"
+                  alt="CompTIA Hardware and Network Support certificate"
+                >
+              </a>
+
+              <a
+                class="button"
+                href="CompTIA-Hardware-Network-Support_copy.png"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Full Certificate
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+        <!-- SOFTWARE AND SYSTEMS SUPPORT -->
+        <article class="certificate-card">
+
+          <div class="certificate-content">
+
+            <h3>CompTIA Software and Systems Support</h3>
+
+            <p>Certificate date: July 9, 2026</p>
+
+            <button
+              class="button certificate-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="software-certificate"
+              data-show-text="Show Certificate"
+              data-hide-text="Hide Certificate"
+            >
+              Show Certificate
+            </button>
+
+            <div
+              class="certificate-details"
+              id="software-certificate"
+              hidden
+            >
+
+              <a
+                class="certificate-image-link"
+                href="CompTIA-Software-Systems-Support_copy.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open CompTIA Software and Systems Support certificate"
+              >
+                <img
+                  src="CompTIA-Software-Systems-Support_copy.png"
+                  alt="CompTIA Software and Systems Support certificate"
+                >
+              </a>
+
+              <a
+                class="button"
+                href="CompTIA-Software-Systems-Support_copy.png"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Full Certificate
+              </a>
+
+            </div>
+
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+      <h2>Contact</h2>
+
+      <p>
+        Interested in entry-level IT support, networking, systems
+        administration, and technical support opportunities.<p>
+      Have feedback or suggestions? Feel free to email me with recommendations,
+      lab ideas, or ways I could improve the environment or documentation.
+      </p>
+     </p>
+
+      <a
+        class="button"
+        href="mailto:bobby@headleylab.com"
+      >
+        Email Me
+      </a>
+
+      <a
+        class="button"
+        href="https://github.com/bheadley86-create"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View GitHub
+      </a>
+
+      <a
+        class="button"
+        href="resume.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View Resume
+      </a>
+
+    </section>
+
+  </main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>
+      Headley Lab — Hands-on IT and cybersecurity learning.
+    </p>
+    <p>
+      &copy; 2026 Headley Lab. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+  <!-- CREDLY -->
+  <script
+    async
+    src="https://cdn.credly.com/assets/utilities/embed.js"
+  ></script>
+
+  <!-- CERTIFICATE TOGGLES -->
+  <script>
+    document.querySelectorAll(".certificate-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const certificateId = button.getAttribute("aria-controls");
+        const certificate = document.getElementById(certificateId);
+
+        if (!certificate) {
+          return;
+        }
+
+        const isHidden = certificate.hasAttribute("hidden");
+
+        const showText =
+          button.dataset.showText || "Show Certificate";
+
+        const hideText =
+          button.dataset.hideText || "Hide Certificate";
+
+        if (isHidden) {
+          certificate.removeAttribute("hidden");
+          button.setAttribute("aria-expanded", "true");
+          button.textContent = hideText;
+        } else {
+          certificate.setAttribute("hidden", "");
+          button.setAttribute("aria-expanded", "false");
+          button.textContent = showText;
+        }
+      });
+    });
+  </script>
+
+  <!-- Cloudflare Web Analytics -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token":"bc6c568b20b046939691383c7d23c6a4"}'
+  ></script>
+
+</body>
+</html>

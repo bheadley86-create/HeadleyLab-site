@@ -1,0 +1,400 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #e8edf3;
+  background: #0d1117;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+
+/* Header */
+
+.site-header {
+  padding: 56px 0 36px;
+  text-align: center;
+  background: #161b22;
+  border-bottom: 1px solid #30363d;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.12rem;
+  text-transform: uppercase;
+  color: #58a6ff;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 760px;
+  margin: 16px auto 24px;
+  color: #b8c1cc;
+}
+
+/* Navigation */
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 118px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  color: #e8edf3;
+  text-decoration: none;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+  color: #ffffff;
+  background: #111820;
+  border-color: #58a6ff;
+  transform: translateY(-1px);
+}
+
+/* Main layout */
+
+main {
+  padding: 26px 0 60px;
+}
+
+section {
+  margin: 24px 0;
+  padding: 28px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 14px;
+}
+
+h2 {
+  margin: 0 0 20px;
+  padding-bottom: 10px;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  border-bottom: 1px solid #30363d;
+}
+
+h3 {
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+
+p {
+  margin-top: 0;
+  color: #c5ced8;
+}
+
+ul,
+ol {
+  color: #c5ced8;
+}
+
+li + li {
+  margin-top: 8px;
+}
+
+code {
+  padding: 2px 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.95em;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 5px;
+}
+
+.workflow {
+  margin-bottom: 0;
+  padding: 14px 16px;
+  background: #0d1117;
+  border-left: 4px solid #58a6ff;
+  border-radius: 6px;
+}
+
+/* Project cards */
+
+.project-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 16px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+}
+
+.project-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #e8edf3;
+  text-decoration: none;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 999px;
+}
+
+.project-nav a:hover,
+.project-nav a:focus-visible {
+  color: #ffffff;
+  border-color: #58a6ff;
+}
+
+section[id] {
+  scroll-margin-top: 16px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+}
+
+.project-card h3 {
+  color: #f0f6fc;
+}
+
+.project-card p:last-child {
+  margin-bottom: 0;
+}
+
+.roadmap {
+  padding: 22px 28px;
+}
+
+.roadmap-list {
+  margin-bottom: 0;
+  columns: 2;
+  column-gap: 44px;
+}
+
+.roadmap-list li {
+  break-inside: avoid;
+}
+
+/* Gallery images */
+
+.project-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  margin-bottom: 16px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+}
+
+.certificate-image-link {
+  display: block;
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  margin-right: 8px;
+  min-height: 44px;
+  padding: 11px 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background: #238636;
+  border: 1px solid #2ea043;
+  border-radius: 8px;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #2ea043;
+  transform: translateY(-1px);
+}
+
+/* Certificates */
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.certificate-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+}
+
+.certificate-card img {
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #ffffff;
+  border-bottom: 1px solid #30363d;
+}
+
+.certificate-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.certificate-content h3 {
+  margin-bottom: 6px;
+}
+
+.certificate-content p {
+  margin-bottom: 16px;
+}
+
+.certificate-content .button {
+  margin-top: auto;
+}
+
+.certificate-toggle {
+  border: 1px solid #2ea043;
+  cursor: pointer;
+  font: inherit;
+}
+
+.certificate-details {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.certificate-details[hidden] {
+  display: none;
+}
+
+/* Footer */
+
+footer {
+  padding: 26px 0;
+  text-align: center;
+  background: #161b22;
+  border-top: 1px solid #30363d;
+}
+
+footer p {
+  margin: 0;
+  color: #8b949e;
+}
+
+/* Mobile */
+
+@media (max-width: 750px) {
+  .cert-grid,
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header {
+    padding: 42px 0 30px;
+  }
+
+  .site-header nav {
+    gap: 8px;
+  }
+
+  .site-header nav a {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .project-nav a {
+    flex: 1 1 135px;
+  }
+
+  .roadmap-list {
+    columns: 1;
+  }
+
+  section {
+    padding: 21px;
+  }
+
+  h2 {
+    font-size: 1.45rem;
+  }
+
+  .project-card img {
+    height: auto;
+  }
+
+  .button {
+    width: 100%;
+    margin-right: 0;
+  }
+}
