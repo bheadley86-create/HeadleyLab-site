@@ -209,6 +209,47 @@ Get-PhysicalDisk</code></pre>
           </p>
         </article>
 
+<article class="project-card">
+  <h3>Multiple DNS Management Services Can Create Configuration Conflicts</h3>
+
+  <p>
+    While configuring Debian with redundant Pi-hole DNS servers
+    and Tailscale, I encountered a warning indicating that the
+    system DNS configuration was being overwritten.
+  </p>
+
+  <p>
+    I investigated NetworkManager, Tailscale, and the
+    <code>/etc/resolv.conf</code> configuration to identify
+    which services were managing DNS resolution.
+  </p>
+
+  <p>
+    I independently tested both Pi-hole servers using
+    <code>dig</code>, reviewed network configuration using
+    <code>nmcli</code>, and inspected Tailscale DNS settings.
+  </p>
+
+  <p>
+    I resolved the conflict by configuring systemd-resolved
+    to coordinate local DNS and Tailscale MagicDNS through
+    split DNS resolution.
+  </p>
+
+  <p>
+    Using <code>resolvectl</code>, <code>dig</code>, and
+    Tailscale connectivity tests, I verified that internet
+    name resolution and private VPN name resolution worked
+    without the original configuration warning.
+  </p>
+
+  <p>
+    This reinforced the importance of understanding which
+    service owns a configuration file and verifying how
+    multiple network services interact before making changes.
+  </p>
+</article>
+        
       </div>
     </section>
 
@@ -338,6 +379,36 @@ Get-PhysicalDisk</code></pre>
           </p>
         </article>
 
+<article class="project-card">
+  <h3>Hardware Health Requires More Than a Pass or Fail Result</h3>
+
+  <p>
+    While repurposing a Dell OptiPlex 980 as a Debian workstation,
+    I evaluated memory, storage, processor temperatures,
+    firmware, and system stability.
+  </p>
+
+  <p>
+    Although the mechanical hard drive passed its overall SMART
+    health assessment, detailed diagnostic information revealed
+    more than 43,000 operating hours and historical uncorrectable
+    read errors.
+  </p>
+
+  <p>
+    I upgraded the system to 16 GB of DDR3 memory and performed
+    preliminary testing using Memtester. No errors were detected
+    during the completed portions of testing, although full
+    memory stability verification remains outstanding.
+  </p>
+
+  <p>
+    This reinforced the importance of reviewing individual diagnostic
+    attributes, historical errors, hardware age, and testing limitations
+    before determining whether hardware is reliable.
+  </p>
+</article>
+        
       </div>
     </section>
 
@@ -380,6 +451,35 @@ Get-PhysicalDisk</code></pre>
           </p>
         </article>
 
+<article class="project-card">
+  <h3>Security Auditing Requires Operational Judgment</h3>
+
+  <p>
+    I used Lynis to evaluate the security configuration of a
+    Debian workstation before and after implementing additional
+    security controls.
+  </p>
+
+  <p>
+    I configured firewall protection, security auditing, password
+    security tools, automated maintenance, and file integrity monitoring
+    using UFW, Fail2ban, Auditd, AIDE, and Sysstat.
+  </p>
+
+  <p>
+    The Lynis hardening index improved from 67 to 71, and security
+    recommendations decreased from 51 to 44. Initializing the AIDE
+    database resolved the remaining summary warning.
+  </p>
+
+  <p>
+    I learned that security audit recommendations should be evaluated
+    individually rather than applied automatically. Security controls
+    must reduce risk while preserving required system functionality.
+    A higher audit score alone does not guarantee a secure system.
+  </p>
+</article>
+        
       </div>
     </section>
 
@@ -499,11 +599,12 @@ Get-PhysicalDisk</code></pre>
 
       <p>
         Current lab work includes virtualization, Windows and Linux
-        administration, Active Directory and DNS, Raspberry Pi server
-        administration, managed switching, VLAN segmentation, Pi-hole DNS
-        filtering, IPv4 and IPv6 networking, wireless infrastructure,
-        scripting, security exercises, backup and recovery, and network
-        troubleshooting.
+administration, Debian workstation deployment, Active Directory
+and DNS, Raspberry Pi server administration, managed switching,
+VLAN segmentation, redundant Pi-hole DNS filtering, IPv4 and IPv6
+networking, wireless infrastructure, scripting, endpoint security,
+file integrity monitoring, automated system maintenance,
+hardware diagnostics, backup and recovery, and network troubleshooting.
       </p>
     </section>
 
