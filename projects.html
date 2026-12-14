@@ -140,6 +140,26 @@
           </ul>
         </article>
 
+<article class="project-card">
+  <h3>Linux DNS & VPN Troubleshooting</h3>
+
+  <p>
+    Diagnosed and resolved a DNS configuration conflict between
+    NetworkManager and Tailscale on a Debian workstation.
+  </p>
+
+  <ul>
+    <li>Investigated conflicting DNS configuration management.</li>
+    <li>Inspected NetworkManager, Tailscale, and resolver settings.</li>
+    <li>Configured primary and secondary Pi-hole DNS servers.</li>
+    <li>Tested both DNS servers independently using <code>dig</code>.</li>
+    <li>Configured systemd-resolved to coordinate local and VPN DNS resolution.</li>
+    <li>Implemented split DNS for local network and MagicDNS resolution.</li>
+    <li>Verified internet connectivity, DNS resolution, and Tailscale operation.</li>
+    <li>Resolved the DNS configuration warning while preserving firewall protection.</li>
+  </ul>
+</article>
+        
         <article class="project-card">
           <h3>MTU & Packet-Size Testing</h3>
           <p>
@@ -244,8 +264,7 @@
         <article class="project-card">
           <h3>Linux Administration</h3>
           <p>
-            Used Ubuntu and Raspberry Pi OS for command-line administration,
-            networking, services, storage, and troubleshooting.
+            Used Debian, Ubuntu, and Raspberry Pi OS for command-line administration,
           </p>
           <ul>
             <li>Managed packages, permissions, processes, services, and logs.</li>
@@ -254,6 +273,29 @@
           </ul>
         </article>
 
+<article class="project-card">
+  <h3>Physical Linux Workstation Deployment</h3>
+
+  <p>
+    Repurposed a Dell OptiPlex 980 into a dedicated Debian 13
+    workstation for Linux administration, network troubleshooting,
+    hardware diagnostics, and cybersecurity.
+  </p>
+
+  <ul>
+    <li>Installed and configured Debian Linux on legacy hardware.</li>
+    <li>Upgraded DDR3 memory to 16 GB and verified operating-system recognition.</li>
+    <li>Managed software packages, dependencies, services, processes, and system logs.</li>
+    <li>Configured SSH public-key authentication and Tailscale connectivity.</li>
+    <li>Installed networking, packet analysis, storage, and remote administration utilities.</li>
+    <li>Evaluated hard drive health using SMART diagnostics.</li>
+    <li>Performed preliminary RAM stability testing using Memtester.</li>
+    <li>Verified CPU temperatures, microcode updates, and kernel security mitigations.</li>
+    <li>Identified aging hardware and documented replacement recommendations.</li>
+    <li>Verified system service health and operational readiness.</li>
+  </ul>
+</article>
+        
         <article class="project-card">
   <h3>SMB File Server & Permissions</h3>
 
@@ -514,7 +556,29 @@
             <li>Practiced malware-response procedures and clean-rebuild decision making.</li>
           </ul>
         </article>
+<article class="project-card">
+  <h3>Linux Endpoint Security & Hardening</h3>
 
+  <p>
+    Implemented layered security controls on a Debian 13
+    workstation and evaluated system security through
+    comparative security audits.
+  </p>
+
+  <ul>
+    <li>Disabled SSH root login and password authentication.</li>
+    <li>Configured SSH public-key authentication.</li>
+    <li>Implemented UFW firewall rules with a default-deny incoming policy.</li>
+    <li>Configured Fail2ban for SSH authentication monitoring.</li>
+    <li>Verified AppArmor and kernel security mitigations.</li>
+    <li>Configured Auditd to monitor authentication, SSH, sudo, and firewall configuration changes.</li>
+    <li>Initialized AIDE for file integrity monitoring.</li>
+    <li>Installed password-strength and package-integrity verification tools.</li>
+    <li>Improved the Lynis hardening index from 67 to 71.</li>
+    <li>Reduced security audit suggestions from 51 to 44 and resolved the remaining summary warning.</li>
+    <li>Evaluated security recommendations against operational requirements.</li>
+  </ul>
+</article>
 <article class="project-card">
   <h3>Malware Response & Windows Recovery</h3>
 
@@ -592,6 +656,25 @@
       </div>
     </section>
 
+<article class="project-card">
+  <h3>Automated Linux Monitoring & Maintenance</h3>
+
+  <p>
+    Configured automated monitoring, security auditing, and
+    system maintenance on a physical Debian workstation.
+  </p>
+
+  <ul>
+    <li>Configured Sysstat for historical system performance monitoring.</li>
+    <li>Enabled process accounting to record executed processes.</li>
+    <li>Initialized AIDE and scheduled daily file integrity checks.</li>
+    <li>Configured unattended security updates.</li>
+    <li>Implemented Auditd rules to monitor critical configuration files.</li>
+    <li>Verified systemd timers, scheduled services, and collected performance data.</li>
+    <li>Installed package integrity and service restart verification tools.</li>
+  </ul>
+</article>
+    
     <section id="documentation">
       <h2>Portfolio & Documentation</h2>
       <div class="project-grid">
@@ -644,7 +727,8 @@
     </li>
 
     <li>
-      Add a secondary DNS service and test failover behavior.
+      Test redundant DNS failover behavior and verify service availability
+during primary DNS outages.
     </li>
 
     <li>
@@ -683,7 +767,8 @@
     </li>
 
     <li>
-      Use Linux as a daily administration and troubleshooting platform.
+      Expand Linux administration through centralized logging,
+Bash automation, security monitoring, and cross-platform troubleshooting.
     </li>
   </ul>
 </section>
